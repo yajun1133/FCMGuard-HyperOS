@@ -202,7 +202,7 @@ public class GuardService extends Service {
             builder = new Notification.Builder(this).setPriority(Notification.PRIORITY_LOW);
         }
 
-        return builder
+        Notification notification = builder
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
                 .setContentTitle(getString(R.string.app_name))
                 .setContentText(text)
@@ -213,5 +213,18 @@ public class GuardService extends Service {
                 .setOnlyAlertOnce(true)
                 .setShowWhen(false)
                 .build();
+
+        // targetSdk 22 causes Notification.Builder.build() to pre-bake legacy light-theme
+        // RemoteViews into contentView/bigContentView (targetSdk < N compat path). On
+        // Android 7+ / HyperOS 4 (native + soft-light glass shade), those pre-baked views
+        // force black text and black expand arrows onto dark translucent notification cards.
+        // Clearing them lets SystemUI inflate the standard template from Notification extras
+        // using its live light/dark/glass styling, matching modern targetSdk 24+ apps.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            notification.contentView = null;
+            notification.bigContentView = null;
+            notification.headsUpContentView = null;
+        }
+        return notification;
     }
 }
