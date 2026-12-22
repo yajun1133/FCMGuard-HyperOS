@@ -16,3 +16,11 @@ local.properties
 # Signing
 *.jks
 *.keystore
+keystore.properties
+
+# Local AI config and internal notes (DO NOT PUSH TO GITHUB)
+AGENTS.md
+GEMINI.md
+.agents/
+.agent/
+local_docs/

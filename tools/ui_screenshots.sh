@@ -13,7 +13,7 @@ set -uo pipefail
 
 APK="$1"
 OUT="$2"
-PKG=com.reed.fcmguard
+PKG=io.github.yajun1133.fcmguard
 ACTIVITY="$PKG/.MainActivity"
 UI_XML=/tmp/fcmguard-ui.xml
 UI_PASSES="${UI_PASSES:-shots}"
